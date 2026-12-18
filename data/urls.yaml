@@ -1,0 +1,115 @@
+# Corpus: 50 official Databricks documentation pages
+# All URLs verified HTTP 200 during Phase 0.
+# docs.databricks.com only.
+
+delta_lake:
+  - url: https://docs.databricks.com/en/delta/index.html
+    title: What is Delta Lake?
+  - url: https://docs.databricks.com/en/delta/optimize.html
+    title: Optimize Delta Lake table layout (OPTIMIZE, ZORDER)
+  - url: https://docs.databricks.com/en/delta/vacuum.html
+    title: Remove unused data files with VACUUM
+  - url: https://docs.databricks.com/en/delta/history.html
+    title: Work with Delta Lake table history and time travel
+  - url: https://docs.databricks.com/en/delta/merge.html
+    title: Delta Lake MERGE (upsert)
+  - url: https://docs.databricks.com/en/delta/update-schema.html
+    title: Update Delta Lake table schema
+  - url: https://docs.databricks.com/en/delta/best-practices.html
+    title: Delta Lake best practices
+  - url: https://docs.databricks.com/en/delta/data-skipping.html
+    title: Data skipping for Delta Lake
+  - url: https://docs.databricks.com/en/delta/tune-file-size.html
+    title: Tune file size for Delta Lake
+  - url: https://docs.databricks.com/en/delta/concurrency-control.html
+    title: Delta Lake concurrency control
+
+auto_loader_and_ingestion:
+  - url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/index.html
+    title: What is Auto Loader?
+  - url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/options.html
+    title: Auto Loader options
+  - url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/file-detection-modes.html
+    title: Auto Loader file detection modes
+  - url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/schema.html
+    title: Auto Loader schema inference and evolution
+  - url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/file-notification-mode.html
+    title: Auto Loader file notification mode
+  - url: https://docs.databricks.com/en/structured-streaming/index.html
+    title: Structured Streaming on Databricks
+  - url: https://docs.databricks.com/en/structured-streaming/triggers.html
+    title: Configure Structured Streaming trigger intervals
+  - url: https://docs.databricks.com/en/structured-streaming/production.html
+    title: Run Structured Streaming in production
+
+lakeflow_declarative_pipelines:
+  - url: https://docs.databricks.com/en/delta-live-tables/index.html
+    title: What are Delta Live Tables?
+  - url: https://docs.databricks.com/en/delta-live-tables/develop-pipelines.html
+    title: Develop and author Delta Live Tables pipelines
+  - url: https://docs.databricks.com/en/delta-live-tables/expectations.html
+    title: Manage data quality with expectations
+  - url: https://docs.databricks.com/en/delta-live-tables/python-ref.html
+    title: Delta Live Tables Python language reference
+  - url: https://docs.databricks.com/en/delta-live-tables/sql-ref.html
+    title: Delta Live Tables SQL language reference
+  - url: https://docs.databricks.com/en/delta-live-tables/cdc.html
+    title: Use Delta Live Tables to process CDC data
+  - url: https://docs.databricks.com/en/delta-live-tables/unity-catalog.html
+    title: Use Unity Catalog with Delta Live Tables
+  - url: https://docs.databricks.com/en/delta-live-tables/parameters.html
+    title: Delta Live Tables pipeline parameters
+  - url: https://docs.databricks.com/en/delta-live-tables/settings.html
+    title: Configure Delta Live Tables pipeline settings
+  - url: https://docs.databricks.com/en/delta-live-tables/observability.html
+    title: Monitor Delta Live Tables pipelines
+
+unity_catalog:
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/index.html
+    title: What is Unity Catalog?
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/manage-privileges/privileges.html
+    title: Unity Catalog privileges and securable objects
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/manage-privileges/ownership.html
+    title: Manage ownership of Unity Catalog objects
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/create-tables.html
+    title: Create a table in Unity Catalog
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/create-schemas.html
+    title: Create a schema in Unity Catalog
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/data-lineage.html
+    title: Capture and view data lineage with Unity Catalog
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/tags.html
+    title: Apply tags to Unity Catalog securable objects
+  - url: https://docs.databricks.com/en/connect/unity-catalog/external-locations.html
+    title: Create an external location to connect cloud storage
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/best-practices.html
+    title: Unity Catalog best practices
+  - url: https://docs.databricks.com/en/data-governance/unity-catalog/create-catalogs.html
+    title: Create a catalog in Unity Catalog
+
+workflows_and_jobs:
+  - url: https://docs.databricks.com/en/workflows/index.html
+    title: Databricks Workflows
+  - url: https://docs.databricks.com/en/workflows/jobs/create-run-jobs.html
+    title: Create and run Databricks Jobs
+  - url: https://docs.databricks.com/en/workflows/jobs/repair-job-failures.html
+    title: Repair a Databricks Job run
+  - url: https://docs.databricks.com/en/workflows/jobs/conditional-tasks.html
+    title: Run tasks conditionally in Databricks Jobs
+  - url: https://docs.databricks.com/en/workflows/jobs/job-notifications.html
+    title: Configure job notifications
+  - url: https://docs.databricks.com/en/workflows/jobs/monitor-job-runs.html
+    title: Monitor Databricks job runs
+
+medallion_and_architecture:
+  - url: https://docs.databricks.com/en/lakehouse/medallion.html
+    title: Medallion architecture
+  - url: https://docs.databricks.com/en/lakehouse/index.html
+    title: Databricks Lakehouse Platform
+  - url: https://docs.databricks.com/en/lakehouse-monitoring/index.html
+    title: Lakehouse Monitoring overview
+  - url: https://docs.databricks.com/en/lakehouse-monitoring/create-monitor-api.html
+    title: Create a Lakehouse monitor using the API
+  - url: https://docs.databricks.com/en/delta/table-properties.html
+    title: Delta Lake table properties and options
+  - url: https://docs.databricks.com/en/integrations/index.html
+    title: Databricks integrations overview
