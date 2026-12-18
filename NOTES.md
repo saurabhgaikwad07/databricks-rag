@@ -1,5 +1,24 @@
 # NOTES.md — decisions, iterations, failures
 
+## 2026-12-18 — Phase 3
+
+- Eval set: 20 questions (12 single-page, 4 multi-page, 4 unanswerable).
+- Faithfulness judge: single LLM call, YES/NO + reason. Skipped for unanswerable questions and refused answers.
+- Hit metric checks expected_url against the raw retrieved chunks (before grading), not just citations.
+
+**Eval results (2026-12-19):**
+| Mode | Hit Rate | Faithfulness | Refusal Acc | Median Latency |
+|------|----------|--------------|-------------|----------------|
+| dense | 80.0% | 93.8% | 75.0% | 6.7s |
+| hybrid | 80.0% | 87.5% | 75.0% | 5.6s |
+
+- Hit rate identical (80%) — both modes retrieve the right page equally well for this corpus.
+- Dense slightly more faithful (93.8% vs 87.5%); hybrid 1.1s faster median latency.
+- Both modes fail refusal on q20 (Iceberg vs Delta Lake): grader found tangentially relevant Delta Lake content and routed to generate instead of refuse.
+- q12 (Structured Streaming triggers) fails faithfulness in both modes: model hallucinated a "Real-time mode" not present in the indexed chunks. Root cause: the triggers page has limited chunk coverage and the model filled gaps from parametric knowledge.
+- q15 (DLT CDC pipeline) fails faithfulness in hybrid only: hybrid surface different chunks (possibly less specific) leading to a claim about AUTO CDC APIs that wasn't supported.
+- Hybrid chosen as the production default: same hit rate, 17% faster, acceptable faithfulness trade-off.
+
 ## 2026-12-18 — Phase 2
 
 - LangGraph pipeline: retrieve → grade (one LLM call, JSON array output) → conditional route → generate | refuse.

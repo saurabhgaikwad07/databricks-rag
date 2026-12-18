@@ -1,0 +1,117 @@
+id,question,mode,hit,faithful,refusal_correct,latency_s,answer,judge_reason,error
+q01,What does the ZORDER BY clause do in OPTIMIZE?,dense,True,True,,9.1,"The `ZORDER BY` clause in the `OPTIMIZE` command is used to colocate related information in the same set of files, which enhances data skipping by reducing the amount of data that needs to be read during queries. This is particularly beneficial when the specified columns are commonly used in query p","The answer accurately describes the purpose of the `ZORDER BY` clause in the `OPTIMIZE` command as stated in the source chunks, specifically its role in colocating related information and enhancing data skipping.",
+q02,What does VACUUM do in Delta Lake?,dense,True,True,,7.15,"In Delta Lake, the `VACUUM` command is used to remove files that are no longer required by versions older than the default retention period, which is typically set to 7 days. Running `VACUUM` without additional configurations will delete these unnecessary files [1][2]. Additionally, you can preview ",Every factual claim in the answer is directly supported by the provided source chunks.,
+q03,How do I grant SELECT on a table in Unity Catalog?,dense,True,True,,6.18,"To grant SELECT on a table in Unity Catalog, you should refer to the section on how to grant privileges in Unity Catalog, specifically the instructions found in the ""Show, grant, and revoke privileges"" documentation [1][3].
+
+Sources:
+[1] Unity Catalog privileges and securable objects — Detailed Unit",The answer accurately reflects the information provided in the source chunks regarding how to grant privileges in Unity Catalog.,
+q04,How does Auto Loader detect new files in directory listing mode?,dense,True,True,,6.22,"Auto Loader detects new files in directory listing mode by listing the input directory. This mode allows for quick initiation of Auto Loader streams without requiring extensive permission configurations, aside from access to the data on cloud storage. Additionally, starting from Databricks Runtime 9",The answer accurately reflects the information provided in the source chunks regarding how Auto Loader detects new files in directory listing mode.,
+q05,How do I enable schema evolution in Auto Loader?,dense,True,True,,7.18,"To enable schema evolution in Auto Loader, you can configure it to automatically detect and evolve the schema of loaded data. This is done by setting the `cloudFiles.schemaEvolutionMode` option in your Auto Loader configuration. Auto Loader will detect new columns as it processes data and will updat","The answer accurately reflects the information provided in the source chunks regarding enabling schema evolution in Auto Loader, including the configuration options and methods mentioned.",
+q06,What are Delta Live Tables expectations and what happens when they fail?,dense,True,True,,6.11,"Delta Live Tables have expectations that can trigger actions such as `warn` or `drop` when invalid records are detected. However, if an expectation causes a `fail`, the update will fail entirely, and no metrics will be recorded for that event [1]. When expectations fail, it indicates that the data q",The answer accurately reflects the information provided in the source chunks regarding Delta Live Tables expectations and the consequences of their failure.,
+q07,What is the medallion architecture?,dense,True,True,,6.65,"The medallion architecture is a data design pattern that organizes data into three logical layers: Bronze, Silver, and Gold. Its purpose is to progressively enhance the structure and quality of data as it moves through these layers, ultimately making it more suitable for business intelligence and ma","The answer accurately describes the medallion architecture and its layers, which are supported by the provided source chunks.",
+q08,How do I create a catalog in Unity Catalog?,dense,True,True,,6.6,"To create a catalog in Unity Catalog, you need to have the appropriate privileges. Specifically, you must have the CREATE CATALOG privilege on the Unity Catalog metastore. If you are creating a foreign catalog, you also need the CREATE FOREIGN CATALOG privilege on the connection that contains the fo",Every factual claim in the answer is directly supported by the provided source chunks.,
+q09,How does Delta Lake handle concurrent writes?,dense,True,True,,8.12,"Delta Lake handles concurrent writes by allowing multiple writers to modify a table partition simultaneously, while ensuring ACID transactions between reads and writes. However, when concurrent operations attempt to write to the same table, some writes may fail due to conflict exceptions, such as `C",The answer accurately reflects the information provided in the source chunks regarding how Delta Lake handles concurrent writes and the potential for conflict exceptions.,
+q10,What MERGE syntax does Delta Lake support?,dense,True,True,,8.08,"Delta Lake supports the `MERGE` syntax for upserting data, which allows for inserting, updating, and deleting records based on specified conditions. The syntax can be used in SQL, Python, Scala, and Java. Here is an example of the SQL syntax:
+
+```sql
+MERGE INTO logs
+USING newDedupedLogs
+ON logs.uniq",The answer accurately reflects the capabilities and syntax of the `MERGE` operation in Delta Lake as described in the source chunks.,
+q11,How do I repair a failed Databricks job run?,dense,True,True,,6.6,"To repair a failed Databricks job run, follow these steps:
+
+1. **Identify the Cause of Failure**: You may be notified of a failure through email, a monitoring solution, or the Lakeflow Jobs UI. Understanding the reason for the failure is crucial [2].
+
+2. **Fix the Cause of Failure**: Common reasons ",Every factual claim in the answer is directly supported by the provided source chunks.,
+q12,What trigger types does Structured Streaming support?,dense,True,False,,8.4,"Structured Streaming supports the following trigger types:
+
+1. **Unspecified (Default)**: This mode starts each micro-batch as soon as the previous one finishes, with latency depending on the duration of each micro-batch [1].
+2. **Processing Time**: This mode allows you to specify a processing time ","The answer includes a claim about a ""Real-time mode"" that is not supported by the provided source chunks.",
+q13,How does Auto Loader integrate with Delta Live Tables pipelines?,dense,True,True,,6.68,"Auto Loader integrates with Delta Live Tables pipelines by enabling incremental data ingestion in Lakeflow pipelines without the need for manual schema or checkpoint management, as these settings are automatically handled by Lakeflow [1]. It processes new data files as they arrive in cloud storage u",Every factual claim in the answer is directly supported by the provided source chunks.,
+q14,What are the best practices for structuring Unity Catalog with a medallion architecture?,dense,True,True,,8.1,"To structure Unity Catalog with a medallion architecture effectively, consider the following best practices:
+
+1. **Organize Data into Catalogs and Schemas**: Align catalogs and schemas with organizational divisions and projects, such as environments, teams, or business units. This organization facil",All claims in the answer are directly supported by the provided source chunks.,
+q15,How do I build a CDC pipeline in Delta Live Tables?,dense,True,True,,8.02,"To build a Change Data Capture (CDC) pipeline in Delta Live Tables, follow these steps:
+
+1. **Create a Pipeline**: Start by creating a new Python or SQL file in the `transformations` folder of your pipeline [2].
+
+2. **Define the One-Time Snapshot Flow**: Use the `create_auto_cdc_from_snapshot_flow` ",Every factual claim in the answer is directly supported by the provided source chunks.,
+q16,How can I monitor data quality across a Delta Live Tables pipeline?,dense,True,True,,7.06,"To monitor data quality across a Delta Live Tables pipeline, you can utilize several features:
+
+1. **Pipeline UI**: This interface allows you to view tracking metrics for `warn` or `drop` actions. You can access these metrics by navigating to the Jobs & Pipelines section, selecting your pipeline, an",All claims in the answer are directly supported by the provided source chunks.,
+q17,What is the price of Snowflake credits?,dense,False,,True,3.98,"I couldn't find this in the Databricks pages I've indexed.
+
+The closest pages I have are:
+- Configure Structured Streaming trigger intervals
+- What are Delta Live Tables?",,
+q18,How do I configure a dbt Core project?,dense,False,,True,4.1,"I couldn't find this in the Databricks pages I've indexed.
+
+The closest pages I have are:
+- Databricks integrations overview
+- Configure Delta Live Tables pipeline settings",,
+q19,How do I install Apache Kafka on a local machine?,dense,False,,True,3.86,"I couldn't find this in the Databricks pages I've indexed.
+
+The closest pages I have are:
+- Auto Loader options
+- Configure Structured Streaming trigger intervals",,
+q20,What are the differences between Apache Iceberg and Delta Lake?,dense,False,,False,6.2,"The differences between Apache Iceberg and Delta Lake include:
+
+1. **Table Property Prefixes**: Delta Lake uses the `delta.` prefix for its table properties, while Apache Iceberg uses the `iceberg.` prefix [1].
+
+2. **Storage Formats**: Delta Lake is the default storage format that provides ACID tran",,
+q01,What does the ZORDER BY clause do in OPTIMIZE?,hybrid,True,True,,5.82,"The `ZORDER BY` clause in the `OPTIMIZE` command is used to colocate related information in the same set of files, which enhances data skipping algorithms by reducing the amount of data that needs to be read during queries. This is particularly beneficial when the specified columns have high cardina",The answer accurately describes the purpose of the `ZORDER BY` clause in the `OPTIMIZE` command as stated in the source chunks.,
+q02,What does VACUUM do in Delta Lake?,hybrid,True,True,,6.05,"In Delta Lake, the `VACUUM` command is used to remove files that are no longer required by versions older than the default retention period, which is typically set to 7 days. Running `VACUUM` without additional configurations will delete these unnecessary files [1][3]. Additionally, `VACUUM` can be ",All claims in the answer are directly supported by the provided source chunks.,
+q03,How do I grant SELECT on a table in Unity Catalog?,hybrid,True,True,,5.77,"To grant SELECT on a table in Unity Catalog, you need to ensure that the user has the following privileges:
+
+1. **SELECT privilege** on the specific table.
+2. **USE CATALOG** privilege on the parent catalog.
+3. **USE SCHEMA** privilege on the parent schema.
+
+You can also grant SELECT on a schema or ",The answer accurately reflects the requirements for granting SELECT privileges on a table in Unity Catalog as stated in the source chunks.,
+q04,How does Auto Loader detect new files in directory listing mode?,hybrid,True,True,,5.09,"Auto Loader detects new files in directory listing mode by listing the input directory. This mode allows for quick initiation of Auto Loader streams without requiring extensive permission configurations, aside from access to the data on cloud storage. Additionally, starting from Databricks Runtime 9",The answer accurately reflects the information provided in the source chunks regarding how Auto Loader detects new files in directory listing mode.,
+q05,How do I enable schema evolution in Auto Loader?,hybrid,True,True,,5.08,"To enable schema evolution in Auto Loader, you can configure it to automatically detect the schema of loaded data, allowing for the initialization of tables without explicitly declaring the data schema. This setup enables the table schema to evolve as new columns are introduced, eliminating the need","Every factual claim in the answer is directly supported by the provided source chunks, particularly from sources [4] and [5].",
+q06,What are Delta Live Tables expectations and what happens when they fail?,hybrid,True,True,,6.02,"Delta Live Tables expectations are optional clauses that apply data quality checks on each record passing through a query, using standard SQL Boolean statements to specify constraints. Multiple expectations can be combined for a single dataset, and they can be defined across all dataset declarations",Every factual claim in the answer is directly supported by the provided source chunks.,
+q07,What is the medallion architecture?,hybrid,True,True,,5.66,"The medallion architecture is a data design pattern that organizes data into a series of layers, each representing different quality levels of data stored in a lakehouse. It consists of three main layers: bronze (raw data), silver (validated data), and gold (enriched data) [1][2]. This architecture ","The answer accurately reflects the information provided in the source chunks regarding the medallion architecture, its layers, and its purpose.",
+q08,How do I create a catalog in Unity Catalog?,hybrid,True,True,,4.88,"To create a catalog in Unity Catalog, you need to have the appropriate privileges. Specifically, you must have the CREATE CATALOG privilege on the Unity Catalog metastore. If you are creating a foreign catalog, you also need the CREATE FOREIGN CATALOG privilege on the connection that contains the fo",The answer accurately reflects the requirements for creating a catalog in Unity Catalog as stated in the source chunks.,
+q09,How does Delta Lake handle concurrent writes?,hybrid,True,True,,5.43,"Delta Lake handles concurrent writes by allowing multiple writers to modify a table partition simultaneously, while ensuring ACID transactions between reads and writes. However, when concurrent operations attempt to write to the same table, some writes may fail due to conflict exceptions, such as `C",Every factual claim in the answer is directly supported by the provided source chunks.,
+q10,What MERGE syntax does Delta Lake support?,hybrid,True,True,,8.16,"Delta Lake supports the `MERGE` SQL operation for upserting data into a Delta Lake table. This operation allows for inserts, updates, and deletes, and includes extended syntax beyond standard SQL to accommodate advanced use cases [3]. The `MERGE` syntax can be utilized in various programming languag",All claims in the answer are directly supported by the provided source chunks.,
+q11,How do I repair a failed Databricks job run?,hybrid,True,True,,6.75,"To repair a failed Databricks job run, follow these steps:
+
+1. **Identify the Cause of Failure**: Use notifications or the Lakeflow Jobs UI to determine why a task has failed [1].
+
+2. **Use the Repair Function**: After identifying the cause, utilize the **Repair run** feature to re-run only the unsu",All claims in the answer are directly supported by the provided source chunks.,
+q12,What trigger types does Structured Streaming support?,hybrid,True,False,,5.7,"Structured Streaming supports the following trigger types:
+
+1. **Unspecified (Default)**: General-purpose streaming with no specific interval, starting each micro-batch as soon as the previous one finishes.
+2. **Processing Time**: Allows setting a specific interval (e.g., `10 seconds`) to balance co","The answer includes ""Available Now"" and ""Real-time mode"" as trigger types, but the provided chunks do not support these claims.",
+q13,How does Auto Loader integrate with Delta Live Tables pipelines?,hybrid,True,True,,4.54,"Auto Loader integrates with Delta Live Tables pipelines by being recommended for incremental data ingestion within Lakeflow pipelines. It simplifies the process by automatically managing schema and checkpoint locations, eliminating the need for users to provide these settings manually [1].
+
+Sources:",The answer accurately reflects the information provided in the source chunks regarding Auto Loader's integration with Delta Live Tables pipelines and its management of schema and checkpoint locations.,
+q14,What are the best practices for structuring Unity Catalog with a medallion architecture?,hybrid,True,True,,5.45,"Best practices for structuring Unity Catalog with a medallion architecture include:
+
+1. **Multi-layered Approach**: Implement a series of data layers (Bronze, Silver, Gold) to denote the quality of data, ensuring a single source of truth for enterprise data products [2].
+
+2. **Incremental Improvemen",All claims in the answer are directly supported by the provided source chunks.,
+q15,How do I build a CDC pipeline in Delta Live Tables?,hybrid,True,False,,6.98,"To build a Change Data Capture (CDC) pipeline in Delta Live Tables, you can utilize the `AUTO CDC FROM SNAPSHOT` feature. Here are the steps to follow:
+
+1. **Create a Streaming Table**: Use the `AUTO CDC ... FROM SNAPSHOT` form of the `CREATE FLOW` statement or the embedded `FLOW AUTO CDC` clause of","The answer includes a claim about utilizing `AUTO CDC APIs` that is not fully supported by the provided source chunks, which state that these APIs do not support Apache Spark Declarative Pipelines.",
+q16,How can I monitor data quality across a Delta Live Tables pipeline?,hybrid,True,True,,6.77,"To monitor data quality across a Delta Live Tables pipeline, you can utilize several built-in features:
+
+1. **Pipeline UI**: This interface provides a visual representation of the pipeline's status, including color-coded graphs, per-table row counts, data quality metrics, and update history [1].
+
+2.",Every factual claim in the answer is directly supported by the provided source chunks.,
+q17,What is the price of Snowflake credits?,hybrid,False,,True,3.16,"I couldn't find this in the Databricks pages I've indexed.
+
+The closest pages I have are:
+- Configure Structured Streaming trigger intervals
+- Lakehouse Monitoring overview",,
+q18,How do I configure a dbt Core project?,hybrid,False,,True,2.98,"I couldn't find this in the Databricks pages I've indexed.
+
+The closest pages I have are:
+- Databricks integrations overview
+- Create a catalog in Unity Catalog",,
+q19,How do I install Apache Kafka on a local machine?,hybrid,False,,True,3.15,"I couldn't find this in the Databricks pages I've indexed.
+
+The closest pages I have are:
+- Auto Loader options
+- Databricks Lakehouse Platform",,
+q20,What are the differences between Apache Iceberg and Delta Lake?,hybrid,False,,False,5.06,"The differences between Apache Iceberg and Delta Lake include their table property prefixes and their storage formats. Delta Lake tables use the `delta.` prefix for table properties, while Iceberg tables use the `iceberg.` prefix [1]. In terms of storage formats, Delta Lake is the default storage fo",,

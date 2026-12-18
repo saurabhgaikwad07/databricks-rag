@@ -4,6 +4,4 @@ __pycache__/
 *.pyc
 *.pyo
 data/chunks.jsonl
-eval/results.csv
-eval/results.md
 .DS_Store
