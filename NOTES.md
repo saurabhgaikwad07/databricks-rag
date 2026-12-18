@@ -1,5 +1,13 @@
 # NOTES.md — decisions, iterations, failures
 
+## 2026-12-18 — Phase 2
+
+- LangGraph pipeline: retrieve → grade (one LLM call, JSON array output) → conditional route → generate | refuse.
+- Grader parses JSON; on parse failure falls back to keeping all chunks (conservative, avoids silent refusals).
+- Generator appends sources list programmatically after the model answer so URLs are always correct.
+- Refusal returns 2 distinct page titles from the retrieved chunks (deduplicated by title).
+- CHAT_MODEL defaults to openai/gpt-4o-mini if not set in .env.
+
 ## 2026-12-18 — Phase 1
 
 - Ingest design: trafilatura fetch → MarkdownHeaderTextSplitter (H1/H2/H3) → RecursiveCharacterTextSplitter (500 tok / 75 overlap, tiktoken cl100k_base). Unclosed fenced code blocks repaired by merging chunk with its successor.
